@@ -173,6 +173,7 @@
     "toml": "^5.0.1",
     "axios": "^1.20.0",
     "brace-expansion@>=1.0.0 <1.1.21": "^1.1.21",
-    "brace-expansion@>=2.0.0 <2.1.7": "^2.1.7"
+    "brace-expansion@>=2.0.0 <2.1.7": "^2.1.7",
+    "websocket-driver": "^0.8.0"
   }
 }
