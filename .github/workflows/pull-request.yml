@@ -7,14 +7,16 @@ on:
       - edited
       - synchronize
       - reopened
+  merge_group:
 
 jobs:
-  lint-pr:
-    uses: open-feature/.github/.github/workflows/lint-pr.yml@main
+  pr-checks:
+    uses: open-feature/.github/.github/workflows/pr-checks.yml@ce08d12fe76df42671d9fe1c4ef973c6f9ca71ec # main
     permissions:
       pull-requests: write
 
   component-owners:
+    if: github.event_name != 'merge_group'
     uses: open-feature/.github/.github/workflows/component-owners.yml@main
     permissions:
       contents: read

@@ -32,3 +32,14 @@ jobs:
       - run: npx nx affected --target=lint --parallel=3
       - run: npx nx affected --target=build --parallel=3 --ci
       - run: npx nx affected --target=test --parallel=3 --ci --code-coverage
+
+  ci-gate:
+    name: CI Gate
+    if: always()
+    needs: [main]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: open-feature/.github/actions/ci-gate@ce08d12fe76df42671d9fe1c4ef973c6f9ca71ec # main
+        with:
+          needs-json: ${{ toJSON(needs) }}
